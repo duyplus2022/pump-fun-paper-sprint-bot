@@ -29,29 +29,29 @@ const LAMPORTS = 1_000_000_000;
 
 // Real-reserve band (SOL) where the graduation magnet is strongest.
 const BAND_LOW_SOL = 19;
-const BAND_HIGH_SOL = 80;
+const BAND_HIGH_SOL = 55;
 const BAND_LOW_LOOSE_SOL = 13; // pacer widens the band when breadth is behind
-const BAND_LOW_LOOSE2_SOL = 11; // ...and widens it again when far behind
+const BAND_LOW_LOOSE2_SOL = 6; // ...and widens it again when far behind
 const GRADUATION_SOL = 85;
 const SELL_INTO_GRADUATION_SOL = 81.5;
 
 // Flow windows, in event-timestamp seconds.
 const FLOW_WINDOW_SEC = 600;
 const TREND_WINDOW_SEC = 1800;
-const MIN_UNIQUE_BUYERS = 3;
+const MIN_UNIQUE_BUYERS = 5;
 const MIN_UNIQUE_BUYERS_LOOSE = 2;
 const MIN_BUY_SELL_RATIO = 1.3;
 const MIN_BUY_SELL_RATIO_LOOSE = 1.0;
-const MIN_RATIO_120 = 3.0; // the last two minutes must be one-sided buying
+const MIN_RATIO_120 = 4.0; // the last two minutes must be one-sided buying
 const MIN_FLOW_TRADES = 8;
-const MAX_TOP_BUYER_SHARE = 0.32; // anti-spoof: one wallet must not be the flow
+const MAX_TOP_BUYER_SHARE = 0.4; // anti-spoof: one wallet must not be the flow
 const MIN_RESERVE_GROWTH_SOL = 0.3; // real SOL gained inside the flow window
-const MAX_PRICE_RUNUP = 4.5; // price multiple over the trend window: too late
+const MAX_PRICE_RUNUP = 7; // price multiple over the trend window: too late
 const MAX_AGE_SEC = 1200; // young curves only: old ones rarely reignite
-const MIN_PULLBACK_KEEP = 0.85; // real reserve vs its peak: not already fading
+const MIN_PULLBACK_KEEP = 0.8; // real reserve vs its peak: not already fading
 
 // Sizing (SOL of paper money; capital is 10 SOL, at most 5 open positions).
-const BASE_TICKET_SOL = 0.55;
+const BASE_TICKET_SOL = 0.8;
 const MAX_TICKET_SOL = 1.1;
 const MAX_PER_MINT_SOL = 3.4;
 const ADD_TICKET_SOL = 0.55;
@@ -61,24 +61,24 @@ const ADD_MIN_GAP_SEC = 90;
 const CASH_FLOOR_SOL = 0.35;
 
 // Exits, as value/cost ratios unless noted.
-const TAKE_PROFIT = 1.25;
+const TAKE_PROFIT = 1.18;
 const TRAIL_ARM = 1.2; // trailing stop arms once up this much
-const PARTIAL_TAKE = 1.22; // bank most of the position here...
+const PARTIAL_TAKE = 99; // bank most of the position here...
 const PARTIAL_FRACTION = 0.6; // ...and let the rest ride the trail
 const TRAIL_GIVEBACK = 0.3; // ...and fires on this fall from the peak value
-const STOP_LOSS = 0.84;
-const RESERVE_FADE = 0.99; // real reserve fell to this share of its peak
-const SOFT_HOLD_SEC = 900; // stale and not working: leave
-const SOFT_HOLD_LOOSE_SEC = 900; // pacer shortens the leash when behind
+const STOP_LOSS = 0.8;
+const RESERVE_FADE = 0.97; // real reserve fell to this share of its peak
+const SOFT_HOLD_SEC = 450; // stale and not working: leave
+const SOFT_HOLD_LOOSE_SEC = 450; // pacer shortens the leash when behind
 const HARD_HOLD_SEC = 5400;
 const COOLDOWN_SEC = 900;
 const MAX_ENTRIES_PER_MINT = 1;
 
 // The 6-hour guardrail pacer.
 const WINDOW_SEC = 6 * 3600;
-const TARGET_DISTINCT = 38; // guardrail is 20; pace ahead of it for slack
-const BUY_SLIPPAGE_BPS = 220;
-const SELL_SLIPPAGE_BPS = 600;
+const TARGET_DISTINCT = 44; // guardrail is 20; pace ahead of it for slack
+const BUY_SLIPPAGE_BPS = 90;
+const SELL_SLIPPAGE_BPS = 200;
 
 // ------------------------------------------------------------------- state
 

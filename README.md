@@ -11,23 +11,30 @@ make.fun (`pumpfun-forward-6h`, protocol `agent-fun/replay/v2`). It trades
 ## Strategy: graduation magnet, staged pyramiding, guardrail pacer
 
 - **Graduation magnet.** A bonding curve that has already attracted a solid
-  pile of real SOL (roughly 18-79 SOL, graduation near 85) and is still
+  pile of real SOL (roughly 19-55 SOL, graduation near 85) and is still
   drawing broad fresh buying tends to keep travelling, because every new
-  buyer can see the finish line. The bot only buys inside that band.
+  buyer can see the finish line. The bot only buys inside that band, and
+  only on young curves that have not already faded from their peak reserve.
 - **Flow confirmation, anti-spoof.** Entry needs, inside a 10-minute window:
-  several distinct buyers, buy volume clearly above sell volume, real
-  reserve actually growing, no single wallet dominating the buy flow, and
-  no recent creator sell. A price that already ran up too far is skipped.
-- **Staged pyramiding.** A first ticket is followed by up to three adds,
-  each only after the curve's real reserve has travelled further and the
-  position is already in profit. Per-mint exposure is capped.
-- **Fast, layered exits.** Sell into near-graduation strength, take profit,
-  a trailing stop once a position has run, a hard stop loss, a reserve-fade
-  exit when the curve gives back its peak, and time stops for stale trades.
+  several distinct buyers, buy volume clearly above sell volume, and the
+  last two minutes one-sided buying; real reserve actually growing, no
+  single wallet dominating the buy flow, and no recent creator sell.
+  Buy orders carry tight slippage protection, so a fill only happens near
+  the decision price.
+- **Staged pyramiding.** A first ticket (sized by the per-batch order cap)
+  can be followed by adds, each only after the curve's real reserve has
+  travelled further and the position is already in profit. Per-mint
+  exposure is capped.
+- **Fast, layered exits.** A quick take-profit, sell into near-graduation
+  strength, a trailing stop once a position has run, a hard stop loss, a
+  reserve-fade exit when the curve gives back its peak, and time stops for
+  stale trades. Most exits happen within minutes, recycling the five
+  position slots.
 - **6H guardrail pacer.** The final window is six hours and the breadth
   guardrail wants round trips on at least 20 distinct coins. The bot tracks
-  its pace against that clock: behind pace, it widens the entry band,
-  relaxes flow thresholds, shortens stale holds, and prefers fresh mints.
+  its pace against that clock in three tiers: behind pace, it widens the
+  entry band and relaxes every flow gate a step; far behind, another step,
+  and it prefers fresh mints throughout.
 - **Drawdown dial.** Tickets shrink after equity drawdowns instead of
   doubling down.
 
